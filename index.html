@@ -965,6 +965,43 @@
                     padding: 7px 9px
                 }
             }
+
+            .rating-strip {
+                background: #f2f7f2;
+                border-bottom: 1px solid #e2e8e2;
+                padding: 26px 0
+            }
+
+            .rating-strip-inner {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                text-align: center
+            }
+
+            .rating-stars {
+                font-size: 1.9rem;
+                letter-spacing: .35rem;
+                color: #c9a227;
+                line-height: 1
+            }
+
+            .rating-strip p {
+                margin: 0;
+                max-width: 640px;
+                color: #334133
+            }
+
+            .rating-strip .btn {
+                margin-top: 4px
+            }
+
+            @media (max-width: 640px) {
+                .rating-stars {
+                    font-size: 1.6rem
+                }
+            }
         </style>
         <script type="application/ld+json">
 {
@@ -1761,6 +1798,14 @@
                             <figcaption class="sr-only">Digital Dokan screens: dashboard, quick billing and sales invoices with khata history.</figcaption>
                         </figure>
                     </div>
+                </div>
+            </section>
+
+            <section class="rating-strip" aria-label="Customer reviews">
+                <div class="wrap rating-strip-inner">
+                    <div class="rating-stars" aria-hidden="true">☆☆☆☆☆</div>
+                    <p><strong>Be the first to review Digital Dokan.</strong> If you run your shop on Digital Dokan, tell us how it works for you — your review will appear here, and on Google.</p>
+                    <a class="btn btn-green" href="https://wa.me/923257633875?text=Hello%2C%20I%20use%20Digital%20Dokan%20and%20I%20would%20like%20to%20leave%20a%20review" target="_blank" rel="noopener">Leave a Review on WhatsApp</a>
                 </div>
             </section>
 
