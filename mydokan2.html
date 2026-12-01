@@ -2271,6 +2271,25 @@
                                     <p class="hint">Low-stock alert level for products that have no reorder level of their own.</p>
                                 </div>
                                 <div class="field">
+                                    <label>Country &amp; Currency</label>
+                                    <div class="input" id="setCountryDisplay">Pakistan — PKR (Rs.)</div>
+                                    <p class="hint">Set when the shop was created. To change it, contact support — amounts already saved keep their numbers.</p>
+                                </div>
+                                <div class="field">
+                                    <label><input type="checkbox" id="setVatEnabled" style="width:auto"> Enable VAT / Sales Tax on receipts</label>
+                                    <p class="hint">Off by default. When on, receipts show the VAT included in the total, plus your TRN / Tax ID.</p>
+                                </div>
+                                <div class="grid g2">
+                                    <div class="field">
+                                        <label>VAT %</label>
+                                        <input class="input" id="setVatRate" type="number" min="0" max="30" step="0.5" placeholder="e.g. 5">
+                                    </div>
+                                    <div class="field">
+                                        <label>TRN / Tax ID</label>
+                                        <input class="input" id="setTaxId" type="text" placeholder="e.g. 100123456700003">
+                                    </div>
+                                </div>
+                                <div class="field">
                                     <label>Shop Logo</label>
                                     <div class="flex center gap8">
                                         <img id="setShopLogoPreview" alt="Digital Dokan" style="display:none;width:52px;height:52px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#0d1f16">
@@ -2650,10 +2669,10 @@
                 <p id="subscriptionLockText">Your Subscription/Trial has expired. Please contact support at +923257633875 to upgrade.</p>
                 <!-- DD-FIX: plans + data-safe note + manual payment path (owner approval activates the plan, roadmap Phase 4.3) -->
                 <div class="tiny" style="margin-top:10px;text-align:left">
-                    <div><b>Monthly</b> — Rs. 2,500 / month</div>
-                    <div><b>Yearly</b> — Rs. 22,500 / year</div>
+                    <div id="lockPlanMonthly"><b>Monthly</b> — Rs. 2,500 / month</div>
+                    <div id="lockPlanYearly"><b>Yearly</b> — Rs. 22,500 / year</div>
                     <div style="margin-top:8px">Your data is safe — nothing is deleted. New sales, khata entries and products stay paused until a plan is active.</div>
-                    <div style="margin-top:8px">To subscribe: pay by EasyPaisa / JazzCash, then send your payment receipt on WhatsApp +923257633875. After approval your plan is activated here.</div>
+                    <div style="margin-top:8px" id="lockPayHow">To subscribe: pay by EasyPaisa / JazzCash, then send your payment receipt on WhatsApp +923257633875. After approval your plan is activated here.</div>
                 </div>
                 <div class="actions" style="justify-content:center;margin-top:18px"><button class="btn green" onclick="ddOpenPay()">Pay &amp; Activate</button><button class="btn" onclick="goToPricing()">View Pricing</button><button class="btn" onclick="signOutLocalSession()">Sign Out</button></div>
             </div>
@@ -2669,7 +2688,7 @@
                 <div class="card" style="margin-top:6px"><b>EasyPaisa / NayaPay</b><div class="muted">+92 325 7633875 · Faiza Aqeel</div></div>
                 <div class="card" style="margin-top:8px"><b>JazzCash</b><div class="muted">+92 300 4428110 · Aqeel Yousaf</div></div>
                 <div class="tiny muted" style="margin-top:8px">After paying, you can also send your receipt screenshot on WhatsApp +923257633875.</div>
-                <div class="field" style="margin-top:10px"><label>Payment method used</label><select class="input" id="ddPayMethod"><option>EasyPaisa</option><option>JazzCash</option><option>NayaPay</option></select></div>
+                <div class="field" style="margin-top:10px"><label>Payment method used</label><select class="input" id="ddPayMethod"><option>EasyPaisa</option><option>JazzCash</option><option>NayaPay</option><option>Remitly</option><option>Western Union</option></select></div>
                 <div class="field"><label>Transaction ID / Reference No.</label><input class="input" id="ddPayTxn" type="text" placeholder="Transaction ID from your payment receipt"></div>
                 <div class="field"><label>Your mobile number (the one you sent from)</label><input class="input" id="ddPaySender" type="tel" placeholder="03XX-XXXXXXX"></div>
                 <div class="dd-login-error" id="ddPayError"></div>
@@ -2696,6 +2715,7 @@
                 <div id="ddSignupFields" style="display:none;margin-top:12px">
                     <div class="field"><label>Full Name</label><input class="input" id="ddSignupName" type="text" autocomplete="name" placeholder="Your full name"></div>
                     <div class="field"><label>Shop Name</label><input class="input" id="ddSignupShop" type="text" autocomplete="organization" placeholder="Your shop / business name"></div>
+                    <div class="field"><label>Country</label><select class="input" id="ddSignupCountry"><option value="PK" selected>Pakistan — PKR (Rs.)</option><option value="AE">United Arab Emirates — AED</option><option value="GB">United Kingdom — GBP (£)</option><option value="US">United States — USD ($)</option><option value="SA">Saudi Arabia — SAR</option></select></div>
                     <div class="field"><label>Email</label><input class="input" id="ddSignupEmail" type="email" autocomplete="email" placeholder="Email address"></div>
                     <div class="field"><label>Password</label><input class="input" id="ddSignupPassword" type="password" autocomplete="new-password" placeholder="Password (min. 6 characters)"></div>
                     <button class="btn green wide" type="button" onclick="ddSignUp()">Create Account</button>
@@ -2767,7 +2787,12 @@
                     address: '',
                     footer: 'Thank you for shopping with us!',
                     receiptSize: 'a4', /* DD-F4: printed-bill paper — 'a4' (full page, the original behaviour) | '80' | '58' thermal rolls */
-                    defaultReorderLevel: 5 /* DD-F3: shop-wide low-stock default for products with no reorder level of their own */
+                    defaultReorderLevel: 5, /* DD-F3: shop-wide low-stock default for products with no reorder level of their own */
+                    country: 'PK', /* DD-DUALMODE: shop country (ISO) — set at sign-up, drives currency + default terms */
+                    currency: 'PKR', /* DD-DUALMODE: shop currency code — money() renders this; legacy shops with no value fall back to PKR */
+                    vatEnabled: false, /* DD-DUALMODE: optional VAT / Sales Tax on receipts — OFF by default */
+                    vatRate: 0, /* DD-DUALMODE: VAT % (UAE 5, Saudi 15, UK 20) — shown as tax-inclusive on receipts */
+                    taxId: '' /* DD-DUALMODE: TRN / Tax ID printed on receipts when VAT is on */
                 },
                 invoice: 1004,
                 customers: [{
@@ -3057,10 +3082,39 @@
             function id(prefix) {
                 return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7)
             }
+            /* DD-DUALMODE: per-shop currency — set at sign-up (PK→PKR, AE→AED, GB→GBP, US→USD, SA→SAR). Legacy shops with no currency fall back to PKR. */
+            const DD_CURRENCIES = {
+                PKR: {symbol: 'Rs. ', locale: 'en-PK'},
+                USD: {symbol: '$', locale: 'en-US'},
+                GBP: {symbol: '£', locale: 'en-GB'},
+                AED: {symbol: 'AED ', locale: 'en-AE'},
+                SAR: {symbol: 'SAR ', locale: 'en-SA'}
+            };
+            const DD_COUNTRY_CURRENCY = {PK: 'PKR', AE: 'AED', GB: 'GBP', US: 'USD', SA: 'SAR'};
+            function ddCurrency() {
+                try {
+                    const code = (typeof db !== 'undefined' && db.business && db.business.currency) || 'PKR';
+                    return DD_CURRENCIES[code] || DD_CURRENCIES.PKR
+                } catch (e) {
+                    return DD_CURRENCIES.PKR
+                }
+            }
             function money(n) {
-                return 'Rs. ' + Number(n || 0).toLocaleString('en-PK', {
+                const c = ddCurrency();
+                return c.symbol + Number(n || 0).toLocaleString(c.locale, {
                     maximumFractionDigits: 2
                 })
+            }
+            /* DD-DUALMODE: VAT is included in the printed total (shelf prices include tax) — extract the tax part for the receipt line. */
+            function ddVatAmount(total) {
+                try {
+                    if (!(db.business && db.business.vatEnabled)) return 0;
+                    const rate = num(db.business.vatRate);
+                    if (!rate) return 0;
+                    return Number(total || 0) * rate / (100 + rate)
+                } catch (e) {
+                    return 0
+                }
             }
             function num(n) {
                 return Number(n || 0)
@@ -3708,7 +3762,7 @@
                 const b = db.business;
                 return `<div class="invoice-print" style="max-width:760px;margin:20px auto;font-family:Arial,sans-serif">
   <div style="display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:14px">
-  <div style="display:flex;align-items:center;gap:12px">${b.logo ? `<img src="${b.logo}" alt="Digital Dokan" style="width:58px;height:58px;object-fit:contain">` : ''}<div><h1 style="margin:0">${esc(b.name)}</h1><div>${esc(b.address)}</div><div>${esc(b.phone)}</div></div></div>
+  <div style="display:flex;align-items:center;gap:12px">${b.logo ? `<img src="${b.logo}" alt="Digital Dokan" style="width:58px;height:58px;object-fit:contain">` : ''}<div><h1 style="margin:0">${esc(b.name)}</h1><div>${esc(b.address)}</div><div>${esc(b.phone)}</div>${b.vatEnabled && b.taxId ? `<div>TRN: ${esc(b.taxId)}</div>` : ''}</div></div>
   <div style="text-align:right"><b>INVOICE</b><div>${esc(s.invoice)}</div><div>${dateTime(s.date)}</div></div></div>${s.voided ? `<div style="text-align:center;border:3px solid #b91c1c;color:#b91c1c;margin:16px 0 2px;padding:9px 6px"><div style="font-size:22px;font-weight:800;letter-spacing:4px">VOID — CANCELLED</div>${s.voidedAt ? `<div style="font-size:11px;letter-spacing:1px;margin-top:3px">Voided on ${dateTime(s.voidedAt)}</div>` : ''}</div>` : ''}
   <div style="margin:18px 0"><b>Customer:</b> ${esc(s.customer)} ${s.phone ? `• ${esc(s.phone)}` : ''}</div>
   <table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;border-bottom:1px solid #aaa;padding:8px">Item</th><th style="padding:8px">Qty</th><th style="padding:8px">Price</th><th style="text-align:right;padding:8px">Total</th></tr></thead><tbody>
@@ -3716,6 +3770,7 @@
   </tbody></table><div style="margin-left:auto;max-width:300px;margin-top:15px">
   <div style="display:flex;justify-content:space-between"><span>Subtotal</span><b>${money(s.subtotal)}</b></div>
   <div style="display:flex;justify-content:space-between"><span>Discount</span><b>${money(s.discount)}</b></div>
+  ${b.vatEnabled && num(b.vatRate) ? `<div style="display:flex;justify-content:space-between"><span>Includes VAT (${num(b.vatRate)}%)</span><b>${money(ddVatAmount(s.total))}</b></div>` : ''}
   <div style="display:flex;justify-content:space-between;font-size:20px;margin-top:8px;border-top:2px solid #111;padding-top:8px"><span>Total</span><b>${money(s.total)}</b></div>
   <div style="display:flex;justify-content:space-between"><span>Paid</span><b>${money(s.paid)}</b></div>
   <div style="display:flex;justify-content:space-between"><span>Udhaar</span><b>${money(s.due)}</b></div></div>
@@ -3749,7 +3804,7 @@
                   , srule = '<div style="border-top:2px solid #000;margin:5px 0"></div>'
                   , lines = s.items.map(i => `<div style="margin-top:4px"><div style="word-break:break-word">${esc(i.name)}</div><div style="display:flex;justify-content:space-between"><span style="padding-left:6px">${i.qty} x ${money(i.price)}</span><b>${money(i.total)}</b></div></div>`).join('');
                 return `<div class="invoice-print dd-receipt" style="page:${page};width:${width};margin:0 auto;padding:2mm 1mm;background:#fff;color:#000;font-family:'Courier New',Courier,monospace;font-size:${base};line-height:1.4">
-  <div style="text-align:center">${b.logo ? `<img src="${b.logo}" alt="Digital Dokan" style="max-width:${w58 ? '30mm' : '36mm'};max-height:16mm;object-fit:contain">` : ''}<div style="font-size:${big};font-weight:700;word-break:break-word">${esc(b.name)}</div>${b.address ? `<div style="word-break:break-word">${esc(b.address)}</div>` : ''}${b.phone ? `<div>${esc(b.phone)}</div>` : ''}</div>
+  <div style="text-align:center">${b.logo ? `<img src="${b.logo}" alt="Digital Dokan" style="max-width:${w58 ? '30mm' : '36mm'};max-height:16mm;object-fit:contain">` : ''}<div style="font-size:${big};font-weight:700;word-break:break-word">${esc(b.name)}</div>${b.address ? `<div style="word-break:break-word">${esc(b.address)}</div>` : ''}${b.phone ? `<div>${esc(b.phone)}</div>` : ''}${b.vatEnabled && b.taxId ? `<div>TRN: ${esc(b.taxId)}</div>` : ''}</div>
   ${rule}
   <div style="display:flex;justify-content:space-between"><span>Invoice</span><b>${esc(s.invoice)}</b></div>
   <div style="display:flex;justify-content:space-between"><span>Date</span><span>${dateTime(s.date)}</span></div>
@@ -3760,6 +3815,7 @@
   ${rule}
   <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>${money(s.subtotal)}</span></div>
   ${num(s.discount) ? `<div style="display:flex;justify-content:space-between"><span>Discount</span><span>${money(s.discount)}</span></div>` : ''}
+  ${b.vatEnabled && num(b.vatRate) ? `<div style="display:flex;justify-content:space-between"><span>Incl. VAT (${num(b.vatRate)}%)</span><span>${money(ddVatAmount(s.total))}</span></div>` : ''}
   ${srule}
   <div style="display:flex;justify-content:space-between;font-size:${big};font-weight:700"><span>TOTAL</span><span>${money(s.total)}</span></div>
   <div style="display:flex;justify-content:space-between"><span>Paid</span><span>${money(s.paid)}</span></div>
@@ -3789,7 +3845,11 @@
                 return 'https://wa.me/' + d + (text == null ? '' : '?text=' + encodeURIComponent(text))
             }
             function ddWaRs(v) {
-                return 'Rs ' + Number(v || 0).toLocaleString('en-PK')
+                /* DD-DUALMODE: WhatsApp amounts follow the shop currency; PKR keeps the old 'Rs ' (no period) so existing message text is unchanged. */
+                const code = (typeof db !== 'undefined' && db.business && db.business.currency) || 'PKR';
+                if (code === 'PKR') return 'Rs ' + Number(v || 0).toLocaleString('en-PK');
+                const c = ddCurrency();
+                return c.symbol + Number(v || 0).toLocaleString(c.locale)
             }
             function ddWaDate(iso) {
                 const d = new Date(iso);
@@ -5185,7 +5245,12 @@
                     address: document.getElementById('setBusinessAddress').value.trim(),
                     footer: document.getElementById('setInvoiceFooter').value.trim(),
                     receiptSize: ['80', '58'].includes(document.getElementById('setReceiptSize')?.value) ? document.getElementById('setReceiptSize').value : 'a4', /* DD-F4: saveSettings rebuilds db.business — read the receipt size from its select or the thermal choice would reset to A4 */
-                    defaultReorderLevel: drl === '' || drl == null ? 5 : Math.max(0, num(drl)) /* DD-F3: saveSettings rebuilds db.business — carry the shop default over or it would reset to 5 */
+                    defaultReorderLevel: drl === '' || drl == null ? 5 : Math.max(0, num(drl)), /* DD-F3: saveSettings rebuilds db.business — carry the shop default over or it would reset to 5 */
+                    country: db.business.country || 'PK', /* DD-DUALMODE: saveSettings rebuilds db.business — carry the sign-up country over or it would reset to PK */
+                    currency: db.business.currency || 'PKR', /* DD-DUALMODE: same — carry the sign-up currency over */
+                    vatEnabled: !!document.getElementById('setVatEnabled')?.checked, /* DD-DUALMODE: optional VAT on receipts */
+                    vatRate: Math.max(0, Math.min(30, num(document.getElementById('setVatRate')?.value))), /* DD-DUALMODE: VAT % clamped to 0–30 */
+                    taxId: (document.getElementById('setTaxId')?.value || '').trim() /* DD-DUALMODE: TRN / Tax ID for receipts */
                 };
                 saveDB();
                 showToast('Business settings saved');
@@ -5202,6 +5267,24 @@
                 const rsEl = document.getElementById('setReceiptSize');
                 if (rsEl)
                     rsEl.value = ddReceiptSize(); /* DD-F4 */
+                /* DD-DUALMODE: show the sign-up country/currency (read-only) and the VAT settings. */
+                const ccEl = document.getElementById('setCountryDisplay');
+                if (ccEl) {
+                    const code = db.business.country || 'PK';
+                    const cur = db.business.currency || DD_COUNTRY_CURRENCY[code] || 'PKR';
+                    const names = {PK: 'Pakistan', AE: 'United Arab Emirates', GB: 'United Kingdom', US: 'United States', SA: 'Saudi Arabia'};
+                    const sym = DD_CURRENCIES[cur] ? DD_CURRENCIES[cur].symbol.trim() : cur;
+                    ccEl.textContent = (names[code] || code) + ' — ' + cur + ' (' + sym + ')';
+                }
+                const veEl = document.getElementById('setVatEnabled');
+                if (veEl)
+                    veEl.checked = !!db.business.vatEnabled;
+                const vrEl = document.getElementById('setVatRate');
+                if (vrEl)
+                    vrEl.value = db.business.vatRate || '';
+                const tiEl = document.getElementById('setTaxId');
+                if (tiEl)
+                    tiEl.value = db.business.taxId || '';
                 ddRenderShopBrand()
             }
             /* DD-LOGO: shop logo — the owner uploads one image; it is compressed in the browser
@@ -6350,13 +6433,13 @@
             function ddExpired(s){const t=Date.parse(s?.expiry_date||'');return Number.isFinite(t)&&Date.now()>t}
             function ddTrialLimit(s){/* DD-FIX (Stage B-1): owner decision — the SITE is the spec: the trial limits ITEMS (products) at 50, not invoices. */ return s?.plan_type==='7_days_trial'&&ddActiveProducts().length>=50}
             function verifySubscriptionAccess(forSale=false){if(window.DD_TRIAL_PENDING)ddReResolveServerTrial(); /* DD-TRIALHARDEN (a): server trial state is still outstanding for this session — kick a re-resolve (self-guarded + throttled inside ddReResolveServerTrial, fire-and-forget); THIS call still answers from the current local state, and the re-resolve re-verifies the moment the server doc lands */ const s=ddGetSub();s.invoice_count=Math.max(Number(s.invoice_count||0),Array.isArray(db.sales)?db.sales.length:0);const blocked=ddExpired(s)||ddTrialLimit(s);if(blocked){showSubscriptionLock(ddTrialLimit(s)?'Trial item limit reached':'Your Subscription/Trial has expired');return false}localStorage.setItem(DD_SUB_KEY,JSON.stringify(s));return true}
-            function showSubscriptionLock(reason){const e=document.getElementById('subscriptionLock');if(!e)return;document.getElementById('subscriptionLockTitle').textContent=reason==='Trial item limit reached'?'Trial item limit reached':'Your Subscription/Trial has expired';document.getElementById('subscriptionLockText').textContent='Your Subscription/Trial has expired or the trial limit of 50 items has been reached. Please contact support at +923257633875 to upgrade.';e.classList.add('show')}
+            function showSubscriptionLock(reason){const e=document.getElementById('subscriptionLock');if(!e)return;document.getElementById('subscriptionLockTitle').textContent=reason==='Trial item limit reached'?'Trial item limit reached':'Your Subscription/Trial has expired';document.getElementById('subscriptionLockText').textContent='Your Subscription/Trial has expired or the trial limit of 50 items has been reached. Please contact support at +923257633875 to upgrade.';e.classList.add('show');const __lm=document.getElementById('lockPlanMonthly');if(__lm)__lm.innerHTML='<b>Monthly</b> — '+money(ddPlanAmount('monthly'))+' / month';const __ly=document.getElementById('lockPlanYearly');if(__ly)__ly.innerHTML='<b>Yearly</b> — '+money(ddPlanAmount('yearly'))+' / year';const __lh=document.getElementById('lockPayHow');if(__lh)__lh.textContent='To subscribe: '+(((db.business&&db.business.currency)||'PKR')==='PKR'?'pay by EasyPaisa / JazzCash':'pay via Remitly / Western Union (see the pricing page)')+', then send your payment receipt on WhatsApp +923257633875. After approval your plan is activated here.' /* DD-DUALMODE: lock screen prices follow the shop currency */}
             function hideSubscriptionLock(){document.getElementById('subscriptionLock')?.classList.remove('show')}
             function goToPricing(){window.location.href='./index.html#pricing'}
             function canCreateSubUser(){const s=ddGetSub();if(s.plan_type==='7_days_trial')return{ok:false,reason:'The 7-day trial does not include sub-users.'};const count=(db.subUsers||[]).filter(x=>x.status!=='disabled').length;const max=Number(s.max_sub_users||0);return count>=max?{ok:false,reason:`This ${s.plan_type==='monthly_package'?'Monthly':'Yearly'} plan allows a maximum of ${max} users.`}:{ok:true,reason:''}}
             function addSubUser(){const g=canCreateSubUser();if(!g.ok)return alert(g.reason);const name=prompt('Sub-user name');if(!name?.trim())return;const email=prompt('Sub-user email');if(!email?.trim())return;const role=prompt('Role (Admin/Cashier)','Cashier')||'Cashier';db.subUsers=db.subUsers||[];db.subUsers.push({id:id('usr'),name:name.trim(),email:email.trim().toLowerCase(),role:role.trim(),status:'active',createdAt:new Date().toISOString(),branchId:db.activeBranchId||'main'});saveDB();renderSubscriptionPanel();showToast('Sub-user added')}
             function removeSubUser(uid){const u=(db.subUsers||[]).find(x=>x.id===uid);if(u&&confirm(`Disable ${u.name}?`)){u.status='disabled';u.updatedAt=new Date().toISOString();saveDB();renderSubscriptionPanel();showToast('Sub-user disabled')}}
-            function renderSubscriptionPanel(){const h=document.getElementById('subscriptionSettingsPanel');if(!h)return;const s=ddGetSub();const count=(db.subUsers||[]).filter(x=>x.status!=='disabled').length;const max=s.plan_type==='7_days_trial'?0:Number(s.max_sub_users||0);const expiry=s.expiry_date?new Date(s.expiry_date).toLocaleDateString('en-PK'):'—';h.innerHTML=`<div class="subscription-banner"><div><b>${esc(s.master_email||'Account')}</b><div class="tiny muted">Expiry: ${esc(expiry)} • Trial items: ${ddActiveProducts().length}/50</div></div><div class="sub-meta"><span class="plan-badge">${esc(s.plan_type)}</span><span class="badge ${ddExpired(s)?'red':'green'}">${ddExpired(s)?'Expired':'Active'}</span></div></div><div class="grid g3"><div class="stat"><div class="stat-label">Plan</div><div class="stat-value" style="font-size:18px">${esc(s.plan_type)}</div></div><div class="stat"><div class="stat-label">Users</div><div class="stat-value" style="font-size:18px">${count}/${max}</div></div><div class="stat"><div class="stat-label">Trial items</div><div class="stat-value" style="font-size:18px">${ddActiveProducts().length}/50</div></div></div><div class="actions" style="margin-top:12px"><button class="btn green" onclick="addSubUser()" ${max&&count>=max?'disabled':''}>+ Add Sub-user</button><button class="btn" onclick="verifySubscriptionAccess(false)">Verify Subscription</button><button class="btn" onclick="goToPricing()">Pricing</button><button class="btn" onclick="signOutLocalSession()">Sign Out</button></div><div style="margin-top:14px">${(db.subUsers||[]).map(u=>`<div class="flex between center" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(u.name)}</b><div class="tiny muted">${esc(u.email)} • ${esc(u.role)}</div></div><button class="btn sm red" onclick="removeSubUser('${u.id}')">Disable</button></div>`).join('')||'<div class="empty">No sub-users added.</div>'}</div><div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b>Subscribe / Renew</b><div class="tiny muted" style="margin:4px 0 8px">Pro Monthly Rs. 2,500 · Pro Yearly Rs. 22,500 — pay by EasyPaisa / JazzCash, then submit your transaction ID. Activation happens after manual verification.</div><div class="actions"><button class="btn green" onclick="ddOpenPay()">Pay &amp; Activate</button></div><div id="ddPayStatus" class="tiny" style="margin-top:8px"></div></div>`;ddLoadPayRequests()}
+            function renderSubscriptionPanel(){const h=document.getElementById('subscriptionSettingsPanel');if(!h)return;const s=ddGetSub();const count=(db.subUsers||[]).filter(x=>x.status!=='disabled').length;const max=s.plan_type==='7_days_trial'?0:Number(s.max_sub_users||0);const expiry=s.expiry_date?new Date(s.expiry_date).toLocaleDateString('en-PK'):'—';h.innerHTML=`<div class="subscription-banner"><div><b>${esc(s.master_email||'Account')}</b><div class="tiny muted">Expiry: ${esc(expiry)} • Trial items: ${ddActiveProducts().length}/50</div></div><div class="sub-meta"><span class="plan-badge">${esc(s.plan_type)}</span><span class="badge ${ddExpired(s)?'red':'green'}">${ddExpired(s)?'Expired':'Active'}</span></div></div><div class="grid g3"><div class="stat"><div class="stat-label">Plan</div><div class="stat-value" style="font-size:18px">${esc(s.plan_type)}</div></div><div class="stat"><div class="stat-label">Users</div><div class="stat-value" style="font-size:18px">${count}/${max}</div></div><div class="stat"><div class="stat-label">Trial items</div><div class="stat-value" style="font-size:18px">${ddActiveProducts().length}/50</div></div></div><div class="actions" style="margin-top:12px"><button class="btn green" onclick="addSubUser()" ${max&&count>=max?'disabled':''}>+ Add Sub-user</button><button class="btn" onclick="verifySubscriptionAccess(false)">Verify Subscription</button><button class="btn" onclick="goToPricing()">Pricing</button><button class="btn" onclick="signOutLocalSession()">Sign Out</button></div><div style="margin-top:14px">${(db.subUsers||[]).map(u=>`<div class="flex between center" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(u.name)}</b><div class="tiny muted">${esc(u.email)} • ${esc(u.role)}</div></div><button class="btn sm red" onclick="removeSubUser('${u.id}')">Disable</button></div>`).join('')||'<div class="empty">No sub-users added.</div>'}</div><div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b>Subscribe / Renew</b><div class="tiny muted" style="margin:4px 0 8px">Pro Monthly ${money(ddPlanAmount('monthly'))} · Pro Yearly ${money(ddPlanAmount('yearly'))} — ${((db.business && db.business.currency) || 'PKR') === 'PKR' ? 'pay by EasyPaisa / JazzCash' : 'pay via Remitly / Western Union (see the pricing page)'}, then submit your transaction ID. Activation happens after manual verification.</div><div class="actions"><button class="btn green" onclick="ddOpenPay()">Pay &amp; Activate</button></div><div id="ddPayStatus" class="tiny" style="margin-top:8px"></div></div>`;ddLoadPayRequests()}
             function updateSubscriptionUI(){const s=ddGetSub();const pill=document.getElementById('trialPill');if(pill){if(s.plan_type==='7_days_trial'){const left=Math.max(0,Math.ceil((Date.parse(s.expiry_date)-Date.now())/86400000));pill.textContent=left?`Free Trial • ${left} day${left===1?'':'s'} left`:'Trial Expired'}else pill.textContent=s.plan_type==='monthly_package'?'✓ Monthly Pro':'✓ Yearly Pro'}renderSubscriptionPanel()}
 
             /* DD-PHASE0 (Fix 2 / Risk R13): in-app plan purchase flow. The deployed firestore.rules
@@ -6379,6 +6462,19 @@
                     amount: 22500
                 }
             };
+            /* DD-DUALMODE: plan prices per currency — PKR as published; USD $20/$180 international; GBP £20/£180 UK; AED/SAR pay the USD international price (Remitly/Western Union). */
+            const DD_PLAN_PRICES = {
+                PKR: {monthly: 2500, yearly: 22500},
+                USD: {monthly: 20, yearly: 180},
+                GBP: {monthly: 20, yearly: 180},
+                AED: {monthly: 20, yearly: 180},
+                SAR: {monthly: 20, yearly: 180}
+            };
+            function ddPlanAmount(plan) {
+                const cur = (typeof db !== 'undefined' && db.business && db.business.currency) || 'PKR';
+                const row = DD_PLAN_PRICES[cur] || DD_PLAN_PRICES.PKR;
+                return row[plan] || DD_PLANS[plan].amount
+            }
             function ddOpenPay() {
                 const o = document.getElementById('ddPayOverlay');
                 if (!o)
@@ -6386,6 +6482,11 @@
                 const e = document.getElementById('ddPayError');
                 if (e)
                     e.textContent = '';
+                const __ps = document.getElementById('ddPayPlan');
+                if (__ps && __ps.options.length > 1) {
+                    __ps.options[0].text = 'Pro Monthly — ' + money(ddPlanAmount('monthly')) + ' / month';
+                    __ps.options[1].text = 'Pro Yearly — ' + money(ddPlanAmount('yearly')) + ' / year';
+                } /* DD-DUALMODE: pay-overlay plan prices follow the shop currency */
                 o.classList.add('show');
                 ddLoadPayRequests()
             }
@@ -6422,7 +6523,7 @@
                     return
                 }
                 if (!txnId) {
-                    err.textContent = 'Enter the transaction ID from your EasyPaisa / JazzCash receipt.';
+                    err.textContent = 'Enter the transaction ID from your payment receipt.';
                     return
                 }
                 if (!senderNumber) {
@@ -6439,7 +6540,7 @@
                         ownerUid: user.uid,
                         ownerEmail: user.email || '',
                         plan: plan,
-                        amount: DD_PLANS[plan].amount,
+                        amount: ddPlanAmount(plan), currency: (db.business && db.business.currency) || 'PKR', /* DD-DUALMODE: amount in the shop's currency */
                         method: method,
                         txnId: txnId,
                         senderNumber: senderNumber,
@@ -6447,7 +6548,7 @@
                         createdAt: window.DD_FB.serverTimestamp()
                     });
                     msg.style.color = '#059669';
-                    msg.textContent = 'Payment request sent for ' + DD_PLANS[plan].label + ' (Rs. ' + DD_PLANS[plan].amount.toLocaleString() + '). Verification is completed manually by the Digital Dokan team — after approval your plan is activated here.';
+                    msg.textContent = 'Payment request sent for ' + DD_PLANS[plan].label + ' (' + money(ddPlanAmount(plan)) + '). Verification is completed manually by the Digital Dokan team — after approval your plan is activated here.';
                     document.getElementById('ddPayTxn').value = '';
                     document.getElementById('ddPaySender').value = '';
                     ddLoadPayRequests(true)
@@ -6491,7 +6592,7 @@
                             const st = String(r.status || 'pending')
                               , badge = st === 'approved' ? '<span class="badge green">Approved</span>' : st === 'rejected' ? '<span class="badge red">Rejected</span>' : '<span class="badge">Pending verification</span>'
                               , when = ddTsMs(r.createdAt) ? new Date(ddTsMs(r.createdAt)).toLocaleDateString('en-PK') : '—';
-                            return '<div style="padding:6px 0;border-bottom:1px solid var(--line)">' + esc(p.label) + ' — Rs. ' + Number(r.amount || p.amount || 0).toLocaleString() + ' · ' + esc(when) + ' · ' + badge + '</div>'
+                            return '<div style="padding:6px 0;border-bottom:1px solid var(--line)">' + esc(p.label) + ' — ' + money(Number(r.amount || p.amount || 0)) + ' · ' + esc(when) + ' · ' + badge + '</div>'
                         }
                         ).join('');
                     window.__ddPayHtml = html;
@@ -6628,7 +6729,7 @@
                allow that on create and never let shop users edit plan/trial fields afterwards.
                A 7-day trial starts at createdAt; enforcement stays in ddGetSub for now (Stage B moves
                trial dates server-side). */
-            async function ddSignUp(){if(!ddCloudEnabled()){ddNotEnabledMsg();return}const name=document.getElementById('ddSignupName').value.trim(),shopName=document.getElementById('ddSignupShop').value.trim(),email=document.getElementById('ddSignupEmail').value.trim().toLowerCase(),password=document.getElementById('ddSignupPassword').value;if(!name||!shopName||!email||password.length<6){ddAuthMsg('Please fill all fields and use a password of at least 6 characters.',true);return}if(!(await ddEnsureFB())){ddAuthMsg('Cloud sign-in is unavailable right now. Please try again later. ('+(window.DD_FB_ERROR||'connection failed')+')',true);return}try{const res=await window.DD_FB.createUserWithEmailAndPassword(window.DD_FB.auth,email,password);const uid=res.user.uid;const shopId=id('shop');const now=Date.now();await window.DD_FB.setDoc(window.DD_FB.doc(window.DD_FB.fs,'shops',shopId),{shopName:shopName,ownerName:name,ownerUid:uid,ownerEmail:email,plan:'7_days_trial',planStatus:'trial',planPaid:null,planExpiry:null,trialStart:window.DD_FB.serverTimestamp(),trialStartMs:now,trialEnd:now+7*86400000,status:'trial',createdAt:now} /* DD-FIX: server-side trial state — trialStart is a server timestamp, trialEnd = +7 days, planStatus 'trial'|'active'|'expired', planPaid 'monthly'|'yearly'|null, planExpiry set only on owner approval. firestore.rules forbid shop users from editing any of these fields. */);await window.DD_FB.setDoc(window.DD_FB.doc(window.DD_FB.fs,'users',uid),{name:name,email:email,shopId:shopId,role:'owner',createdAt:now});try{await window.DD_FB.sendEmailVerification(res.user)}catch(e){console.warn('DD-FIX: verification email failed',e)}window.DD_SHOP_CTX={shopId:shopId,role:'owner',name:name};ddCloudBlock(); /* DD-STAGEC (Bug 1): a fresh signup establishes a NEW shop context — pushes stay blocked until its first sign-in completes a pull (the Hotfix-2 clean-workspace first write happens there, never from signup) */ddInstallSubscription(ddFreshSubscription({trialStartMs:now,trialEnd:now+7*86400000,planStatus:'trial'})); /* DD-HOTFIX3 (a): a NEW shop context is established here — reset the local subscription state (db.subscription + DD_SUB_KEY) to a fresh block for THIS user/shop (own uid/email, server trial dates, invoice_count 0), so nothing left over from a previous shop's session on this browser can leak into this shop's first cloud payload at sign-in */ ddAuthMsg('Account created for '+esc(shopName)+'. Please check your email and click the verification link, then sign in.',false);ddShowLogin();document.getElementById('ddLoginEmail').value=email}catch(e){console.warn('DD-FIX: signup failed',e);ddAuthMsg('Could not create the account: '+(e&&e.message?e.message:'unknown error'),true)}}
+            async function ddSignUp(){if(!ddCloudEnabled()){ddNotEnabledMsg();return}const name=document.getElementById('ddSignupName').value.trim(),shopName=document.getElementById('ddSignupShop').value.trim(),email=document.getElementById('ddSignupEmail').value.trim().toLowerCase(),country=(document.getElementById('ddSignupCountry')||{value:'PK'}).value||'PK',currency=(DD_COUNTRY_CURRENCY[country]||'PKR'),password=document.getElementById('ddSignupPassword').value;if(!name||!shopName||!email||password.length<6){ddAuthMsg('Please fill all fields and use a password of at least 6 characters.',true);return}if(!(await ddEnsureFB())){ddAuthMsg('Cloud sign-in is unavailable right now. Please try again later. ('+(window.DD_FB_ERROR||'connection failed')+')',true);return}try{const res=await window.DD_FB.createUserWithEmailAndPassword(window.DD_FB.auth,email,password);const uid=res.user.uid;const shopId=id('shop');const now=Date.now();await window.DD_FB.setDoc(window.DD_FB.doc(window.DD_FB.fs,'shops',shopId),{shopName:shopName,ownerName:name,ownerUid:uid,ownerEmail:email,country:country,currency:currency,plan:'7_days_trial',planStatus:'trial',planPaid:null,planExpiry:null,trialStart:window.DD_FB.serverTimestamp(),trialStartMs:now,trialEnd:now+7*86400000,status:'trial',createdAt:now} /* DD-FIX: server-side trial state — trialStart is a server timestamp, trialEnd = +7 days, planStatus 'trial'|'active'|'expired', planPaid 'monthly'|'yearly'|null, planExpiry set only on owner approval. firestore.rules forbid shop users from editing any of these fields. */);await window.DD_FB.setDoc(window.DD_FB.doc(window.DD_FB.fs,'users',uid),{name:name,email:email,shopId:shopId,role:'owner',createdAt:now});try{await window.DD_FB.sendEmailVerification(res.user)}catch(e){console.warn('DD-FIX: verification email failed',e)}window.DD_SHOP_CTX={shopId:shopId,role:'owner',name:name};ddCloudBlock(); /* DD-STAGEC (Bug 1): a fresh signup establishes a NEW shop context — pushes stay blocked until its first sign-in completes a pull (the Hotfix-2 clean-workspace first write happens there, never from signup) */ddInstallSubscription(ddFreshSubscription({trialStartMs:now,trialEnd:now+7*86400000,planStatus:'trial'})); /* DD-HOTFIX3 (a): a NEW shop context is established here — reset the local subscription state (db.subscription + DD_SUB_KEY) to a fresh block for THIS user/shop (own uid/email, server trial dates, invoice_count 0), so nothing left over from a previous shop's session on this browser can leak into this shop's first cloud payload at sign-in */ try{applyLanguage(country==='PK'?'ur':'en')}catch(e){} /* DD-DUALMODE: new shop's default terms — Pakistan sees desi (Roman Urdu) terms, other countries see international English */ddAuthMsg('Account created for '+esc(shopName)+'. Please check your email and click the verification link, then sign in.',false);ddShowLogin();document.getElementById('ddLoginEmail').value=email}catch(e){console.warn('DD-FIX: signup failed',e);ddAuthMsg('Could not create the account: '+(e&&e.message?e.message:'unknown error'),true)}}
             /* DD-FIX: Forgot Password — Firebase Auth password-reset email. */
             async function ddForgotPassword(){if(!ddCloudEnabled()){ddNotEnabledMsg();return}const email=document.getElementById('ddLoginEmail').value.trim().toLowerCase();if(!email){ddAuthMsg('Type your account email in the Email field above first, then tap Forgot password again.',true);return}if(!(await ddEnsureFB())){ddAuthMsg('Cloud sign-in is unavailable right now. Please try again later. ('+(window.DD_FB_ERROR||'connection failed')+')',true);return}try{await window.DD_FB.sendPasswordResetEmail(window.DD_FB.auth,email);ddAuthMsg('Password reset email sent to '+esc(email)+'. Check your inbox.',false)}catch(e){console.warn('DD-FIX: password reset failed',e);ddAuthMsg('Could not send the reset email: '+(e&&e.message?e.message:'unknown error'),true)}}
             /* DD-FIX: Staff accounts (owner adds manager/cashier to the SAME shopId).
@@ -6670,6 +6771,8 @@
                 const clean=mergeDB({business:{...(db.business||{})},customers:[],products:[],sales:[],khata:[],purchases:[],expenses:[],employees:[],attendance:[],payrollAdjustments:[],branches:[{id:'main',name:'Main Branch',active:true}],subUsers:[]});
                 clean.invoice=1001;
                 if(window.DD_SHOP_DOC?.shopName)clean.business.name=window.DD_SHOP_DOC.shopName;
+                if(window.DD_SHOP_DOC?.country)clean.business.country=window.DD_SHOP_DOC.country; /* DD-DUALMODE: fresh workspace inherits the shop's sign-up country */
+                if(window.DD_SHOP_DOC?.currency)clean.business.currency=window.DD_SHOP_DOC.currency; /* DD-DUALMODE: fresh workspace inherits the shop's sign-up currency */
                 clean.business.logo=''; /* DD-LOGO: ddCleanWorkspace spreads the previous context's db.business — a shop logo must never leak into another shop's fresh workspace (same class as the Hotfix 3 subscription leak) */
                 clean.cloud=ddCloudMeta();
                 clean.subscription=db.subscription;
