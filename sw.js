@@ -14,7 +14,7 @@
    ===================================================================== */
 'use strict';
 
-var DD_SW_VERSION = 'dd-20261213-v19';
+var DD_SW_VERSION = 'dd-20261220-v20';
 var DD_CACHE = 'digital-dokan-' + DD_SW_VERSION;
 
 /* App shell precached on install. All paths are relative to this

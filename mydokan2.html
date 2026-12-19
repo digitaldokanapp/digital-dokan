@@ -7,7 +7,7 @@
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <title>Digital Dokan Pro — POS, Khata & Inventory</title>
+        <title>Digital Dokan Pro — POS, Credit Ledger & Inventory</title>
         <meta name="robots" content="noindex, nofollow">
         <link rel="icon" type="image/webp" href="./digital-dokan-icon.webp">
         <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -1487,7 +1487,7 @@
                         <div class="logo"><img src="./digital-dokan-icon.webp" alt="Digital Dokan"></div>
                         <div>
                             <h1>Digital Dokan</h1>
-                            <p>Smart POS • Khata • Inventory</p>
+                            <p>Smart POS • Credit Ledger • Inventory</p>
                         </div>
                     </div>
                     <div class="shop-identity" id="shopIdentity">
@@ -1508,10 +1508,10 @@
                             📜 <span>Sales & Invoices</span>
                         </button>
                         <button data-view="parties">
-                            👥 <span>Customers & Khata</span>
+                            👥 <span>Customers & Credit</span>
                         </button>
                         <button data-view="wasooli">
-                            💰 <span>Wasooli</span>
+                            💰 <span>Collections</span>
                         </button>
                         <button data-view="inventory">
                             📦 <span>Inventory & Stock</span>
@@ -1569,7 +1569,7 @@
                     <div class="pro-banner">
                         <div>
                             <strong>Digital Dokan Pro</strong>
-                            <span>Simple English • Fast billing • Khata • Stock • WhatsApp</span>
+                            <span>Simple English • Fast billing • Credit Ledger • Stock • WhatsApp</span>
                         </div>
                         <div class="pro-badge">PRO</div>
                     </div>
@@ -1649,7 +1649,7 @@
                                             <option>JazzCash</option>
                                             <option>Easypaisa</option>
                                             <option>Card</option>
-                                            <option>Udhaar</option>
+                                            <option>Store Credit</option>
                                             <option>Partial</option>
                                         </select>
                                     </div>
@@ -1665,7 +1665,7 @@
                                             <input class="input" id="posPaid" type="number" min="0" value="0" oninput="updateTotals()">
                                         </div>
                                         <div>
-                                            <label style="display:block;color:#9caec2;font-size:10px;font-weight:800;margin:0 0 5px;text-transform:uppercase">Remaining Udhaar</label>
+                                            <label style="display:block;color:#9caec2;font-size:10px;font-weight:800;margin:0 0 5px;text-transform:uppercase">Remaining Balance</label>
                                             <div class="input" id="posDue">Rs. 0</div>
                                         </div>
                                     </div>
@@ -1692,7 +1692,7 @@
                                     <div class="actions" style="margin-top:12px">
                                         <button class="btn green" onclick="checkout('save')">💾 Save Sale</button>
                                         <button class="btn" onclick="checkout('whatsapp')">💬 Save + WhatsApp</button>
-                                        <button class="btn amber" onclick="setUdhaar()">📕 Udhaar</button>
+                                        <button class="btn amber" onclick="setUdhaar()">📕 Store Credit</button>
                                         <button class="btn blue" onclick="printCurrentInvoice()">🖨️ Print</button>
                                         <button class="btn" onclick="ddHoldBill()">⏸️ <span>Hold</span></button>
                                         <button class="btn red" onclick="clearCart()">Clear</button>
@@ -1701,13 +1701,13 @@
                             </div>
                             <div class="card pad">
                                 <div class="card-head">
-                                    <div class="card-title">📕 Customer Khata Snapshot</div>
+                                    <div class="card-title">📕 Customer Credit Ledger Snapshot</div>
                                     <span class="badge gray">Live</span>
                                 </div>
                                 <div id="posKhataSnapshot" class="empty">Select a customer to view balance.</div>
                                 <div style="margin-top:14px" class="card" id="recentKhataCard">
                                     <div class="pad">
-                                        <div class="small" style="font-weight:900;margin-bottom:10px">Recent Khata Activity</div>
+                                        <div class="small" style="font-weight:900;margin-bottom:10px">Recent Credit Ledger Activity</div>
                                         <div id="recentKhataList" class="small"></div>
                                     </div>
                                 </div>
@@ -1818,7 +1818,7 @@
                         <div class="card pad">
                             <div class="card-head">
                                 <div>
-                                    <div class="card-title">👥 Customers & Khata</div>
+                                    <div class="card-title">👥 Customers & Credit</div>
                                     <div class="hint">Every customer has a complete ledger, sales and payment history.</div>
                                 </div>
                                 <button class="btn green" onclick="openModal('partyModal')">+ Add Customer</button>
@@ -1834,10 +1834,10 @@
                         <div class="card pad">
                             <div class="card-head">
                                 <div>
-                                    <div class="card-title">💰 Wasooli — Collections</div>
+                                    <div class="card-title">💰 Collections — Collections</div>
                                     <div class="hint">Everyone who owes you money, oldest promises first. Remind on WhatsApp or record a payment.</div>
                                 </div>
-                                <button class="btn" onclick="switchView('parties')">Customers & Khata</button>
+                                <button class="btn" onclick="switchView('parties')">Customers & Credit</button>
                             </div>
                             <div class="grid g3" id="wasooliSummary" style="margin-bottom:14px"></div>
                             <div style="overflow:auto">
@@ -2090,7 +2090,7 @@
                                 </div>
                                 <div class="actions">
                                     <button class="btn sm" onclick="exportCSV('sales')">Sales CSV</button>
-                                    <button class="btn sm" onclick="exportCSV('khata')">Khata CSV</button>
+                                    <button class="btn sm" onclick="exportCSV('khata')">Credit Ledger CSV</button>
                                 </div>
                             </div>
                             <div class="grid g2">
@@ -2121,11 +2121,11 @@
                                 <div id="reportDayChart" class="chart"></div>
                             </div>
                         </div>
-                        <!-- DD-F9: Munafa profit report — own period presets, independent of the From/To filters above -->
+                        <!-- DD-F9: Profit profit report — own period presets, independent of the From/To filters above -->
                         <div class="card pad" style="margin-top:16px">
                             <div class="card-head">
                                 <div>
-                                    <div class="card-title">💰 Munafa — Profit Report</div>
+                                    <div class="card-title">💰 Profit — Profit Report</div>
                                     <div class="hint">Asal munafa = net sales − cost of goods − expenses. Sales are net of returns (DD-F8).</div>
                                 </div>
                                 <div class="actions" id="munafaPresets">
@@ -2140,16 +2140,16 @@
                             <div class="card-title" style="margin-top:14px;font-size:15px">Top Profitable Products</div>
                             <div id="munafaTop"></div>
                         </div>
-                        <!-- DD-F9: Galla day-close — counted cash vs the software's expected cash for one day -->
+                        <!-- DD-F9: End-of-Day Cash day-close — counted cash vs the software's expected cash for one day -->
                         <div class="card pad" style="margin-top:16px">
                             <div class="card-head">
                                 <div>
-                                    <div class="card-title">🧾 Galla — Day Close</div>
+                                    <div class="card-title">🧾 End-of-Day Cash — Day Close</div>
                                     <div class="hint">Band galla: din ke aakhir mein gine hue cash ko software ke expected cash se milayein.</div>
                                 </div>
                                 <div class="field date-field" style="min-width:180px">
                                     <label>Date</label>
-                                    <input class="input" type="date" id="gallaDate" onchange="renderGalla()" aria-label="Galla date">
+                                    <input class="input" type="date" id="gallaDate" onchange="renderGalla()" aria-label="End-of-Day Cash date">
                                     <span class="date-open">▣</span>
                                 </div>
                             </div>
@@ -2332,7 +2332,7 @@
                                 <div class="actions" style="margin-top:9px">
                                     <button class="btn" onclick="exportCSV('sales')">Sales CSV</button>
                                     <button class="btn" onclick="exportCSV('inventory')">Inventory CSV</button>
-                                    <button class="btn" onclick="exportCSV('khata')">Khata CSV</button>
+                                    <button class="btn" onclick="exportCSV('khata')">Credit Ledger CSV</button>
                                 </div>
                             </div>
                         </div>
@@ -2400,7 +2400,7 @@
                     </div>
                     <div class="grid g2">
                         <div class="field">
-                            <label>Opening Balance (Udhaar)</label>
+                            <label>Opening Balance (Store Credit)</label>
                             <input class="input" id="partyOpening" type="number" min="0" value="0">
                         </div>
                         <div class="field">
@@ -2588,7 +2588,7 @@
                                 <option>JazzCash</option>
                                 <option>Easypaisa</option>
                                 <option>Card</option>
-                                <option>Udhaar</option>
+                                <option>Store Credit</option>
                             </select>
                         </div>
                     </div>
@@ -2600,7 +2600,7 @@
         <div class="modal" id="paymentModal">
             <div class="modal-box">
                 <div class="modal-head">
-                    <h3>💵 Receive Khata Payment</h3>
+                    <h3>💵 Receive Credit Ledger Payment</h3>
                     <button class="close" onclick="closeModal('paymentModal')">×</button>
                 </div>
                 <form id="paymentForm">
@@ -2756,7 +2756,7 @@
                         <a class="brand" href="./index.html">
                             <img class="mark" src="./digital-dokan-icon.webp" alt="Digital Dokan" width="768" height="768">
                             <span>
-                                Digital Dokan<small>Smart POS - Khata - Inventory</small>
+                                Digital Dokan<small>Smart POS - Credit Ledger - Inventory</small>
                             </span>
                         </a>
                         <p>Simple retail software for modern businesses.</p>
@@ -3187,8 +3187,8 @@
                     pos: 'Quick Billing / POS',
                     dashboard: 'Dashboard',
                     sales: 'Sales & Invoices',
-                    parties: 'Customers & Khata',
-                    wasooli: 'Wasooli — Collections',
+                    parties: 'Customers & Credit',
+                    wasooli: 'Collections — Collections',
                     inventory: 'Inventory & Stock',
                     lowstock: 'Low Stock — Alerts',
                     expiry: 'Expiry — Alerts',
@@ -3298,7 +3298,7 @@
                 });
             }
             function getDueForSale(total, payment, paid) {
-                if (payment === 'Udhaar')
+                if (payment === 'Store Credit')
                     return total;
                 if (payment === 'Partial')
                     return Math.max(0, total - num(paid));
@@ -3671,7 +3671,7 @@
                 renderCart()
             }
             function setUdhaar() {
-                document.getElementById('posPayment').value = 'Udhaar';
+                document.getElementById('posPayment').value = 'Store Credit';
                 updateTotals()
             }
             function resetPOS() {
@@ -3694,13 +3694,13 @@
                 const payment = document.getElementById('posPayment').value
                   , total = cartTotal()
                   , discount = ddPosDiscountAmount(); /* DD-F8: resolved Rs amount (% resolved, clamped to subtotal) — the stored shape is unchanged */
-                const paid = payment === 'Udhaar' ? 0 : payment === 'Partial' ? Math.min(total, num(document.getElementById('posPaid').value)) : total;
+                const paid = payment === 'Store Credit' ? 0 : payment === 'Partial' ? Math.min(total, num(document.getElementById('posPaid').value)) : total;
                 const due = getDueForSale(total, payment, paid);
                 if (payment === 'Partial' && paid <= 0)
                     return alert('Enter the paid amount.');
                 const customer = ensureCustomer(name, phone);
                 if (due > 0 && !customer)
-                    return alert('Udhaar requires a registered customer.');
+                    return alert('Store Credit requires a registered customer.');
                 /* DD-F2: credit-limit guard — warn (never silently block) when this
                    udhaar sale would push the customer over their credit limit. */
                 if (customer && due > 0 && !ddCreditGuard(customer, due))
@@ -3767,8 +3767,8 @@
                     subtotal: cartSubtotal(),
                     discount: ddPosDiscountAmount(), /* DD-F8: same resolved Rs amount as checkout */
                     total: cartTotal(),
-                    /* DD-FIX: draft print now respects Partial payments (was: anything not Udhaar printed as fully paid). */
-                    paid: document.getElementById('posPayment').value === 'Udhaar' ? 0 : document.getElementById('posPayment').value === 'Partial' ? Math.min(cartTotal(), num(document.getElementById('posPaid').value)) : cartTotal(),
+                    /* DD-FIX: draft print now respects Partial payments (was: anything not Store Credit printed as fully paid). */
+                    paid: document.getElementById('posPayment').value === 'Store Credit' ? 0 : document.getElementById('posPayment').value === 'Partial' ? Math.min(cartTotal(), num(document.getElementById('posPaid').value)) : cartTotal(),
                     due: getDueForSale(cartTotal(), document.getElementById('posPayment').value, num(document.getElementById('posPaid').value)),
                     payment: document.getElementById('posPayment').value
                 };
@@ -3794,7 +3794,7 @@
   ${b.vatEnabled && num(b.vatRate) ? `<div style="display:flex;justify-content:space-between"><span>Includes VAT (${num(b.vatRate)}%)</span><b>${money(ddVatAmount(s.total))}</b></div>` : ''}
   <div style="display:flex;justify-content:space-between;font-size:20px;margin-top:8px;border-top:2px solid #111;padding-top:8px"><span>Total</span><b>${money(s.total)}</b></div>
   <div style="display:flex;justify-content:space-between"><span>Paid</span><b>${money(s.paid)}</b></div>
-  <div style="display:flex;justify-content:space-between"><span>Udhaar</span><b>${money(s.due)}</b></div></div>
+  <div style="display:flex;justify-content:space-between"><span>Store Credit</span><b>${money(s.due)}</b></div></div>
   <p style="margin-top:30px;text-align:center">${esc(b.footer)}</p></div>`;
             }
             function printInvoice(s) {
@@ -3840,7 +3840,7 @@
   ${srule}
   <div style="display:flex;justify-content:space-between;font-size:${big};font-weight:700"><span>TOTAL</span><span>${money(s.total)}</span></div>
   <div style="display:flex;justify-content:space-between"><span>Paid</span><span>${money(s.paid)}</span></div>
-  ${num(s.due) ? `<div style="display:flex;justify-content:space-between;font-weight:700"><span>${w58 ? 'Udhaar Due' : 'Udhaar (Khata Due)'}</span><span>${money(s.due)}</span></div>` : ''}
+  ${num(s.due) ? `<div style="display:flex;justify-content:space-between;font-weight:700"><span>${w58 ? 'Store Credit Due' : 'Store Credit (Credit Ledger Due)'}</span><span>${money(s.due)}</span></div>` : ''}
   <div style="display:flex;justify-content:space-between"><span>Payment</span><span>${esc(s.payment || 'Cash')}</span></div>
   ${rule}
   ${b.footer ? `<div style="text-align:center;word-break:break-word">${esc(b.footer)}</div>` : ''}
@@ -3896,10 +3896,10 @@
             function ddStatementWhatsAppText(c) {
                 const bal = customerBalance(c.id)
                   , logs = db.khata.filter(k => k.customerId === c.id).slice(0, 5)
-                  , lines = [`Assalam-o-Alaikum ${c.name},`, '', `*${db.business.name} — Khata Statement*`, '', `Your current balance: ${ddWaRs(bal)} ${bal > 0 ? '(Due)' : bal < 0 ? '(Received — advance payment)' : '(Clear)'}`, ''];
+                  , lines = [`Assalam-o-Alaikum ${c.name},`, '', `*${db.business.name} — Credit Ledger Statement*`, '', `Your current balance: ${ddWaRs(bal)} ${bal > 0 ? '(Due)' : bal < 0 ? '(Received — advance payment)' : '(Clear)'}`, ''];
                 if (logs.length) {
                     lines.push('Recent activity:');
-                    logs.forEach(k => lines.push(`${ddWaDate(k.date)} — ${k.note || (k.type === 'credit' ? 'Udhaar' : 'Payment')} — ${k.type === 'credit' ? '+' : '-'} ${ddWaRs(k.amount)}`));
+                    logs.forEach(k => lines.push(`${ddWaDate(k.date)} — ${k.note || (k.type === 'credit' ? 'Store Credit' : 'Payment')} — ${k.type === 'credit' ? '+' : '-'} ${ddWaRs(k.amount)}`));
                     lines.push('')
                 } else
                     lines.push('No khata entries yet.', '');
@@ -4037,7 +4037,7 @@
                 const sales = salesToday.reduce( (a, s) => a + ddNetTotal(s), 0) /* DD-F8: returns net against the original sale */
                   , paid = salesToday.reduce( (a, s) => a + ddNetPaid(s), 0)
                   , due = salesToday.reduce( (a, s) => a + ddNetDue(s), 0);
-                const cogs = salesToday.reduce( (a, s) => a + s.items.reduce( (x, i) => x + ddLineCost(i, db.products) * ddLineNetQty(i) /* DD-F8: returned units carry no cost of goods · DD-ESTPROFIT: cost basis = F9's ddLineCost (line snapshot first, else the product's current buy) so this tile and the Munafa card can never disagree */
+                const cogs = salesToday.reduce( (a, s) => a + s.items.reduce( (x, i) => x + ddLineCost(i, db.products) * ddLineNetQty(i) /* DD-F8: returned units carry no cost of goods · DD-ESTPROFIT: cost basis = F9's ddLineCost (line snapshot first, else the product's current buy) so this tile and the Profit card can never disagree */
                 , 0), 0);
                 const exp = db.expenses.filter(e => sameDay(e.date, today)).reduce( (a, e) => a + e.amount, 0)
                   , profit = sales - cogs - exp;
@@ -4233,7 +4233,7 @@
                   - the value first cancels what the customer currently owes on
                     khata — an offsetting 'payment' row via addKhata, note
                     'Return against INV-x', method 'Return' (balances are DERIVED
-                    from khata rows, so POS snapshot, parties, Wasooli and
+                    from khata rows, so POS snapshot, parties, Collections and
                     statements all follow automatically) — and any remainder is a
                     cash refund, recorded on the return record;
                   - reports, dashboard, charts, Top Customers/Products, the
@@ -4505,7 +4505,7 @@
                 }
                 if (btn)
                     btn.disabled = false;
-                sum.innerHTML = `<div class="flex between small" style="padding:4px 0"><span>Return value</span><b>${money(plan.total)}</b></div>${plan.khataAdj ? `<div class="flex between small" style="padding:4px 0"><span>Khata (udhaar) reduced</span><b>${money(plan.khataAdj)}</b></div>` : ''}${plan.cashRefund ? `<div class="flex between small" style="padding:4px 0"><span>Cash refund to customer</span><b>${money(plan.cashRefund)}</b></div>` : ''}`
+                sum.innerHTML = `<div class="flex between small" style="padding:4px 0"><span>Return value</span><b>${money(plan.total)}</b></div>${plan.khataAdj ? `<div class="flex between small" style="padding:4px 0"><span>Credit Ledger (udhaar) reduced</span><b>${money(plan.khataAdj)}</b></div>` : ''}${plan.cashRefund ? `<div class="flex between small" style="padding:4px 0"><span>Cash refund to customer</span><b>${money(plan.cashRefund)}</b></div>` : ''}`
             }
             function ddConfirmReturn() {
                 const s = db.sales.find(x => x.id === ddReturnSaleId);
@@ -4589,9 +4589,9 @@
                   , b = customerBalance(cid)
                   , logs = db.khata.filter(k => k.customerId === cid)
                   , sales = db.sales.filter(s => s.customerId === cid && !s.voided);
-                document.getElementById('customerModalTitle').textContent = c.name + ' — Khata';
+                document.getElementById('customerModalTitle').textContent = c.name + ' — Credit Ledger';
                 document.getElementById('customerDetail').innerHTML = `<div class="kpi-row"><div class="mini-kpi">Balance<b class="${b > 0 ? 'red-text' : 'green-text'}">${money(b)}</b></div><div class="mini-kpi">Total Sales<b>${money(sales.reduce( (a, s) => a + ddNetTotal(s), 0))}</b></div><div class="mini-kpi">Phone<b>${esc(c.phone || '—')}</b></div></div>
-  <div class="actions" style="margin:12px 0"><button class="btn sm" onclick="prefillPayment('${c.id}')">+ Receive Payment</button><button class="btn sm" onclick="whatsappCustomer('${c.id}')">💬 Send Khata</button>${b > 0 ? `<button class="btn sm amber" onclick="ddRemindCustomer('${c.id}')">⏰ Remind</button>` : ''}<button class="btn sm blue" onclick="printCustomerStatement('${c.id}')">🖨️ Print</button></div>
+  <div class="actions" style="margin:12px 0"><button class="btn sm" onclick="prefillPayment('${c.id}')">+ Receive Payment</button><button class="btn sm" onclick="whatsappCustomer('${c.id}')">💬 Send Credit Ledger</button>${b > 0 ? `<button class="btn sm amber" onclick="ddRemindCustomer('${c.id}')">⏰ Remind</button>` : ''}<button class="btn sm blue" onclick="printCustomerStatement('${c.id}')">🖨️ Print</button></div>
   ${ddF11KhataLinkBlock(c)}
   <div class="grid g2" style="margin:0 0 12px"><div class="field"><label>Promise Date (Wada)</label><input class="input" type="date" value="${esc(c.promiseDate || '')}" onchange="ddSetPromiseDate('${c.id}', this.value)"></div><div class="field"><label>Credit Limit (Rs)</label><input class="input" type="number" min="0" placeholder="No limit" value="${num(c.creditLimit) || ''}" onchange="ddSetCreditLimit('${c.id}', this.value)"></div></div>
   <div style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>Note</th><th>Amount</th><th>Balance</th></tr></thead><tbody>${renderLedgerRows(c, logs)}</tbody></table></div>`;
@@ -4617,7 +4617,7 @@
                     })
                 }
                 );
-                return rows.reverse().map(k => `<tr><td>${k.date ? dateTime(k.date) : '—'}</td><td>${esc(k.ref || '—')}</td><td><span class="badge ${k.type === 'credit' ? 'red' : 'green'}">${k.type === 'credit' ? 'Udhaar' : 'Payment'}</span></td><td>${esc(k.note || '')}</td><td class="${k.type === 'credit' ? 'red-text' : 'green-text'}"><b>${k.type === 'credit' ? '+' : '-'} ${money(k.amount)}</b></td><td><b>${money(k.balance ?? customerBalance(c.id))}</b></td></tr>`).join('');
+                return rows.reverse().map(k => `<tr><td>${k.date ? dateTime(k.date) : '—'}</td><td>${esc(k.ref || '—')}</td><td><span class="badge ${k.type === 'credit' ? 'red' : 'green'}">${k.type === 'credit' ? 'Store Credit' : 'Payment'}</span></td><td>${esc(k.note || '')}</td><td class="${k.type === 'credit' ? 'red-text' : 'green-text'}"><b>${k.type === 'credit' ? '+' : '-'} ${money(k.amount)}</b></td><td><b>${money(k.balance ?? customerBalance(c.id))}</b></td></tr>`).join('');
             }
             function prefillPayment(cid) {
                 closeModal('customerModal');
@@ -4645,10 +4645,10 @@
                 ddWhatsAppTo(c.phone || '', ddReminderWhatsAppText(c))
             }
 
-            /* ===== DD-F2: WASOOLI (COLLECTIONS) ===== Udhaar is only useful if it is
+            /* ===== DD-F2: WASOOLI (COLLECTIONS) ===== Store Credit is only useful if it is
                chased. Customers gain two optional payload fields — promiseDate
                (YYYY-MM-DD, the date the customer promised to pay) and creditLimit
-               (Rs, 0/empty = no limit) — plus a Wasooli view listing everyone who
+               (Rs, 0/empty = no limit) — plus a Collections view listing everyone who
                owes money, oldest promises first, with one-tap WhatsApp reminders
                (DD-F1 ddRemindCustomer) and a jump into the EXISTING khata payment
                flow (prefillPayment — no second payment path is built). Dues are the
@@ -4715,7 +4715,7 @@
                 body.innerHTML = rows.length ? ddWasooliSortRows(rows, today).map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.phone || 'No phone')}</td><td class="red-text"><b>${money(r.due)}</b></td><td><input class="input" type="date" style="max-width:170px" value="${esc(r.promiseDate)}" onchange="ddSetPromiseDate('${r.id}', this.value)" aria-label="Promise date"></td><td><span class="badge ${badge[r.info.cat]}">${r.info.label}</span></td><td><div class="actions"><button class="btn sm amber" onclick="ddRemindCustomer('${r.id}')">Remind</button><button class="btn sm" onclick="prefillPayment('${r.id}')">Receive</button><button class="btn sm" onclick="openCustomer('${r.id}')">Ledger</button></div></td></tr>`).join('') : '<tr><td colspan="6" class="empty">No outstanding udhaar — nobody owes you anything right now.</td></tr>';
                 const strip = document.getElementById('wasooliStrip');
                 if (strip)
-                    strip.innerHTML = rows.length ? `<div class="card pad" style="margin-top:16px;cursor:pointer" onclick="switchView('wasooli')"><div class="flex between center"><div>💰 <b>${money(s.total)} lene hain</b> <span class="muted">— ${s.count} customer${s.count === 1 ? '' : 's'}, ${s.overdueCount} overdue</span></div><span class="badge red">Wasooli →</span></div></div>` : ''
+                    strip.innerHTML = rows.length ? `<div class="card pad" style="margin-top:16px;cursor:pointer" onclick="switchView('wasooli')"><div class="flex between center"><div>💰 <b>${money(s.total)} lene hain</b> <span class="muted">— ${s.count} customer${s.count === 1 ? '' : 's'}, ${s.overdueCount} overdue</span></div><span class="badge red">Collections →</span></div></div>` : ''
             }
             function ddSetPromiseDate(cid, val) {
                 const c = db.customers.find(x => x.id === cid);
@@ -5005,7 +5005,7 @@
                 const total = sales.reduce( (a, s) => a + ddNetTotal(s), 0) /* DD-F8: all report figures net of returns */
                   , paid = sales.reduce( (a, s) => a + ddNetPaid(s), 0)
                   , due = sales.reduce( (a, s) => a + ddNetDue(s), 0);
-                const cogs = sales.reduce( (a, s) => a + s.items.reduce( (x, i) => x + ddLineCost(i, db.products) * ddLineNetQty(i) /* DD-ESTPROFIT: cost basis = F9's ddLineCost (line snapshot first, else the product's current buy) so this tile and the Munafa card can never disagree */
+                const cogs = sales.reduce( (a, s) => a + s.items.reduce( (x, i) => x + ddLineCost(i, db.products) * ddLineNetQty(i) /* DD-ESTPROFIT: cost basis = F9's ddLineCost (line snapshot first, else the product's current buy) so this tile and the Profit card can never disagree */
                 , 0), 0);
                 const exp = db.expenses.filter(e => (!from || e.date.slice(0, 10) >= from) && (!to || e.date.slice(0, 10) <= to)).reduce( (a, e) => a + e.amount, 0);
                 const profit = total - cogs - exp;
@@ -5261,7 +5261,7 @@
                 }
                 ddGallaLastDay = day;
                 const row = (label, val, bold) => `<div class="flex between small" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${label}</span><b${bold ? ' style="font-size:16px"' : ''}>${val}</b></div>`;
-                let h = row('Cash sales collected', money(g.saleCash)) + row('Khata payments received (Cash)', money(g.khataCash)) + row('Cash refunds — returns', '− ' + money(g.refunds)) + row('Expenses (paid from galla)', '− ' + money(g.expenses)) + row('Supplier payments (Cash)', '− ' + money(g.supplierCash)) /* DD-FIXR */ + row('Expected Cash in Galla', money(g.expected), true);
+                let h = row('Cash sales collected', money(g.saleCash)) + row('Credit Ledger payments received (Cash)', money(g.khataCash)) + row('Cash refunds — returns', '− ' + money(g.refunds)) + row('Expenses (paid from galla)', '− ' + money(g.expenses)) + row('Supplier payments (Cash)', '− ' + money(g.supplierCash)) /* DD-FIXR */ + row('Expected Cash in End-of-Day Cash', money(g.expected), true);
                 Object.entries(g.otherMethods).forEach( ([k, v]) => {
                     h += row(`<span class="muted">Collected by ${esc(k)} — not cash, not in galla</span>`, `<span class="muted">${money(v)}</span>`)
                 }
@@ -5333,7 +5333,7 @@
                 db.dayCloses.unshift(rec);
                 saveDB();
                 refresh();
-                showToast(`Galla band ho gaya — ${day}`)
+                showToast(`End-of-Day Cash band ho gaya — ${day}`)
             }
 
             function saveSettings() {
@@ -6096,7 +6096,7 @@
                 const c = db.customers.find(x => x.id === cid)
                   , b = customerBalance(cid)
                   , logs = db.khata.filter(k => k.customerId === cid);
-                document.getElementById('printArea').innerHTML = `<div style="max-width:760px;margin:20px auto;font-family:Arial"><div style="display:flex;align-items:center;gap:12px">${db.business.logo ? `<img src="${db.business.logo}" alt="Digital Dokan" style="width:58px;height:58px;object-fit:contain">` : ''}<h1 style="margin:0">${esc(db.business.name)}</h1></div><h2>Khata Statement</h2><p><b>Customer:</b> ${esc(c.name)}<br><b>Phone:</b> ${esc(c.phone || '—')}<br><b>Current Balance:</b> ${money(b)}</p><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;border-bottom:1px solid #111;padding:8px">Date</th><th>Type</th><th>Reference</th><th style="text-align:right">Amount</th></tr>${logs.map(k => `<tr><td style="padding:8px;border-bottom:1px solid #ddd">${dateTime(k.date)}</td><td style="padding:8px;border-bottom:1px solid #ddd">${k.type}</td><td style="padding:8px;border-bottom:1px solid #ddd">${esc(k.ref || '')}</td><td style="text-align:right;padding:8px;border-bottom:1px solid #ddd">${money(k.amount)}</td></tr>`).join('')}</table></div>`;
+                document.getElementById('printArea').innerHTML = `<div style="max-width:760px;margin:20px auto;font-family:Arial"><div style="display:flex;align-items:center;gap:12px">${db.business.logo ? `<img src="${db.business.logo}" alt="Digital Dokan" style="width:58px;height:58px;object-fit:contain">` : ''}<h1 style="margin:0">${esc(db.business.name)}</h1></div><h2>Credit Ledger Statement</h2><p><b>Customer:</b> ${esc(c.name)}<br><b>Phone:</b> ${esc(c.phone || '—')}<br><b>Current Balance:</b> ${money(b)}</p><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;border-bottom:1px solid #111;padding:8px">Date</th><th>Type</th><th>Reference</th><th style="text-align:right">Amount</th></tr>${logs.map(k => `<tr><td style="padding:8px;border-bottom:1px solid #ddd">${dateTime(k.date)}</td><td style="padding:8px;border-bottom:1px solid #ddd">${k.type}</td><td style="padding:8px;border-bottom:1px solid #ddd">${esc(k.ref || '')}</td><td style="text-align:right;padding:8px;border-bottom:1px solid #ddd">${money(k.amount)}</td></tr>`).join('')}</table></div>`;
                 window.print();
                 document.getElementById('printArea').innerHTML = '';
             }
@@ -6199,15 +6199,15 @@
                 e.preventDefault();
                 /* DD-F2: credit-limit guard, checked before the invoice is built (an
                    existing customer over their limit gets a confirm; a brand-new
-                   customer has no limit yet, and a non-Udhaar invoice adds no due). */
-                if (document.getElementById('quickPayment').value === 'Udhaar' && !ddCreditGuard(customerByName(document.getElementById('quickCustomer').value.trim()), num(document.getElementById('quickAmount').value)))
+                   customer has no limit yet, and a non-Store Credit invoice adds no due). */
+                if (document.getElementById('quickPayment').value === 'Store Credit' && !ddCreditGuard(customerByName(document.getElementById('quickCustomer').value.trim()), num(document.getElementById('quickAmount').value)))
                     return;
                 const name = document.getElementById('quickCustomer').value.trim()
                   , phone = document.getElementById('quickPhone').value.trim()
                   , amount = num(document.getElementById('quickAmount').value)
                   , payment = document.getElementById('quickPayment').value
                   , c = ensureCustomer(name, phone)
-                  , due = payment === 'Udhaar' ? amount : 0
+                  , due = payment === 'Store Credit' ? amount : 0
                   , paid = amount - due
                   , s = {
                     id: id('sale'),
@@ -6325,7 +6325,7 @@
                 const b = customerBalance(c.id)
                   , logs = db.khata.filter(k => k.customerId === c.id).slice(0, 5);
                 document.getElementById('posKhataSnapshot').innerHTML = `<div class="flex between center"><div><b style="font-size:15px">${esc(c.name)}</b><div class="tiny muted">${esc(c.phone || 'No phone')}</div></div><span class="badge ${b > 0 ? 'red' : 'green'}">${b > 0 ? 'Due' : 'Clear'}</span></div><div class="balance ${b > 0 ? 'red-text' : 'green-text'}">${money(b)}</div><div class="tiny muted">Current receivable balance</div>`;
-                document.getElementById('recentKhataList').innerHTML = logs.map(k => `<div class="flex between" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${k.type === 'credit' ? 'Udhaar' : 'Payment'}</span><b class="${k.type === 'credit' ? 'red-text' : 'green-text'}">${k.type === 'credit' ? '+' : '-'}${money(k.amount)}</b></div>`).join('') || '<div class="muted">No activity.</div>';
+                document.getElementById('recentKhataList').innerHTML = logs.map(k => `<div class="flex between" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${k.type === 'credit' ? 'Store Credit' : 'Payment'}</span><b class="${k.type === 'credit' ? 'red-text' : 'green-text'}">${k.type === 'credit' ? '+' : '-'}${money(k.amount)}</b></div>`).join('') || '<div class="muted">No activity.</div>';
             }
             function renderRecentSales() {
                 const arr = db.sales.slice(0, 6);
@@ -6356,7 +6356,7 @@
             setInterval(updateAccessUI, 60000);
 
             /* ===== ENGLISH ↔ URDU UI ===== */
-            const DD_URDU = {'Home':'Home','Quick Billing / POS':'Fori Billing / POS','Dashboard':'Dashboard','Sales & Invoices':'Sales aur Invoices','Customers & Khata':'Customers aur Khata','Wasooli':'Wasooli','Inventory & Stock':'Inventory aur Stock','Purchases & Suppliers':'Kharidari aur Suppliers','Cash & Expenses':'Cash aur Kharchay','Reports':'Reports','HR & Payroll':'HR aur Payroll','Settings & Backup':'Settings aur Backup','Back to website':'Website par wapas','+ Quick Invoice':'+ Fori Invoice','+ Customer':'+ Customer','+ Product':'+ Product','Quick Billing / Checkout':'Fori Billing / Checkout','Customer':'Customer','WhatsApp / Phone':'WhatsApp / Phone','Product / Barcode':'Product / Barcode','Price (Rs)':'Qeemat (Rs)','Qty':'Miqdar','Discount (Rs)':'Discount (Rs)','Payment Method':'Adaigi ka tareeqa','Grand Total':'Kul Raqam','Paid Amount':'Ada shuda raqam','Remaining Udhaar':'Baqi Udhaar','Save Sale':'Sale mehfooz karein','Save + WhatsApp':'Mehfooz karein + WhatsApp','Send on WhatsApp':'WhatsApp par bhejein','Remind':'Yaad dehani','Udhaar':'Udhaar','Print':'Print','Clear':'Saaf karein','Select a customer to view balance.':'Balance dekhne ke liye customer chunein.','Recent Sales':'Haal ki Sales','View All':'Sab dekhein','Last 7 Days Sales':'Pichle 7 din ki Sales','Business Snapshot':'Karobar ka khulasa','Low Stock':'Kam Stock','Top Customers':'Behtareen Customers','Top Products':'Behtareen Products','Sales & Invoice History':'Sales aur Invoice ki tareekh','Export CSV':'CSV Export','Add Customer':'Customer shamil karein','Promise Date':'Wade ki tareekh','Credit Limit (Rs)':'Credit ki had (Rs)','Reorder Level (optional)':'Reorder Level (ikhtiyari)','Default Reorder Level':'Default Reorder Level','Expiry':'Expiry','Expiry Date (optional)':'Expiry tareekh (ikhtiyari)','Batch No (optional)':'Batch No (ikhtiyari)','Add Product':'Product shamil karein','Import Products':'Products import karein','Discount':'Discount','Hold':'Rokein','Held Bills':'Roke hue bills','Resume':'Jari karein','Return':'Wapsi','Cash Given':'Di gayi naqad raqam','Change to return':'Wapas karni raqam','Search customer or phone...':'Customer ya phone talash karein...','Search product, SKU, category...':'Product, SKU ya category talash karein...','Record Purchase':'Kharidari darj karein','Supplier':'Supplier','Invoice #':'Invoice No','Purchase Price':'Kharid qeemat','Sale Price':'Farokht qeemat','Opening Stock':'Ibtidai Stock','Save Purchase & Add Stock':'Kharidari mehfooz karein aur stock barhayein','Add Expense':'Kharcha shamil karein','Category':'Category','Amount (Rs)':'Raqam (Rs)','Note':'Note','Save Expense':'Kharcha mehfooz karein','Business Profile':'Karobari Profile','Business Name':'Karobar ka naam','Phone':'Phone','WhatsApp':'WhatsApp','Address':'Pata','Invoice Footer':'Invoice Footer','Receipt Size':'Raseed Size','Install App':'App install karein','Barcode (optional)':'Barcode (ikhtiyari)','Scan':'Scan','Label':'Label','Scan Barcode':'Barcode scan karein','Munafa — Profit Report':'Munafa — Profit Report','Galla — Day Close':'Galla — Din band karna','This Week':'Is hafta','This Month':'Is mahina','All Time':'Tamam arsa','Top Profitable Products':'Sab se munafa bakhsh Products','Counted Cash (Rs)':'Gini hui raqam (Rs)','Difference':'Farq','Close Day':'Din band karein','Past Day Closes':'Pichle dino ki bandishain','Save Business Settings':'Karobari Settings mehfooz karein','Backup & Restore':'Backup aur Restore','Download Backup':'Backup download karein','Restore Backup':'Backup bahal karein','Data Management':'Data Management','Danger Zone':'Khatarnak Zone','Delete All Local Data':'Tamam maqami data delete karein','Attendance':'Haazri','Employees':'Mulazimeen','Monthly Payroll':'Mahana Payroll','Year History':'Salana Record','Daily Attendance':'Rozana Haazri','Arrival Time':'Ane ka waqt','Leaving Time':'Jane ka waqt','Status':'Haalat','Late':'Der','Deduction':'Katoti','Action':'Action','Employees & Salary Rules':'Mulazimeen aur tankhwah ke usool','Monthly Payroll Calculator':'Mahana tankhwah Calculator','30 days per month':'Mahine ke 30 din','Salary':'Tankhwah','Days Present':'Haazir din','Absent':'Ghair haazir','Late Min':'Der ke minute','Late Deduction':'Der ki katoti','Absent Deduction':'Ghair haazri ki katoti','Net Pay':'Khalis tankhwah','Year Attendance & Payment History':'Salana haazri aur adaigi ka record','Cloud Database & Multi-Branch':'Cloud Database aur Multi-Branch','Branches':'Branches','Add Branch':'Branch shamil karein','Sign in & Sync':'Sign in aur Sync','Staff Logins':'Staff Logins','Save Cloud Config':'Cloud Config mehfooz karein','Sync Now':'Abhi sync karein','Pull Cloud Data':'Cloud data lein','Push Local Data':'Maqami data cloud par bhejein'};
+            const DD_URDU = {'Home':'Home','Quick Billing / POS':'Fori Billing / POS','Dashboard':'Dashboard','Sales & Invoices':'Sales aur Invoices','Customers & Credit':'Customers aur Credit Ledger','Collections':'Collections','Inventory & Stock':'Inventory aur Stock','Purchases & Suppliers':'Kharidari aur Suppliers','Cash & Expenses':'Cash aur Kharchay','Reports':'Reports','HR & Payroll':'HR aur Payroll','Settings & Backup':'Settings aur Backup','Back to website':'Website par wapas','+ Quick Invoice':'+ Fori Invoice','+ Customer':'+ Customer','+ Product':'+ Product','Quick Billing / Checkout':'Fori Billing / Checkout','Customer':'Customer','WhatsApp / Phone':'WhatsApp / Phone','Product / Barcode':'Product / Barcode','Price (Rs)':'Qeemat (Rs)','Qty':'Miqdar','Discount (Rs)':'Discount (Rs)','Payment Method':'Adaigi ka tareeqa','Grand Total':'Kul Raqam','Paid Amount':'Ada shuda raqam','Remaining Balance':'Baqi Store Credit','Save Sale':'Sale mehfooz karein','Save + WhatsApp':'Mehfooz karein + WhatsApp','Send on WhatsApp':'WhatsApp par bhejein','Remind':'Yaad dehani','Store Credit':'Store Credit','Print':'Print','Clear':'Saaf karein','Select a customer to view balance.':'Balance dekhne ke liye customer chunein.','Recent Sales':'Haal ki Sales','View All':'Sab dekhein','Last 7 Days Sales':'Pichle 7 din ki Sales','Business Snapshot':'Karobar ka khulasa','Low Stock':'Kam Stock','Top Customers':'Behtareen Customers','Top Products':'Behtareen Products','Sales & Invoice History':'Sales aur Invoice ki tareekh','Export CSV':'CSV Export','Add Customer':'Customer shamil karein','Promise Date':'Wade ki tareekh','Credit Limit (Rs)':'Credit ki had (Rs)','Reorder Level (optional)':'Reorder Level (ikhtiyari)','Default Reorder Level':'Default Reorder Level','Expiry':'Expiry','Expiry Date (optional)':'Expiry tareekh (ikhtiyari)','Batch No (optional)':'Batch No (ikhtiyari)','Add Product':'Product shamil karein','Import Products':'Products import karein','Discount':'Discount','Hold':'Rokein','Held Bills':'Roke hue bills','Resume':'Jari karein','Return':'Wapsi','Cash Given':'Di gayi naqad raqam','Change to return':'Wapas karni raqam','Search customer or phone...':'Customer ya phone talash karein...','Search product, SKU, category...':'Product, SKU ya category talash karein...','Record Purchase':'Kharidari darj karein','Supplier':'Supplier','Invoice #':'Invoice No','Purchase Price':'Kharid qeemat','Sale Price':'Farokht qeemat','Opening Stock':'Ibtidai Stock','Save Purchase & Add Stock':'Kharidari mehfooz karein aur stock barhayein','Add Expense':'Kharcha shamil karein','Category':'Category','Amount (Rs)':'Raqam (Rs)','Note':'Note','Save Expense':'Kharcha mehfooz karein','Business Profile':'Karobari Profile','Business Name':'Karobar ka naam','Phone':'Phone','WhatsApp':'WhatsApp','Address':'Pata','Invoice Footer':'Invoice Footer','Receipt Size':'Raseed Size','Install App':'App install karein','Barcode (optional)':'Barcode (ikhtiyari)','Scan':'Scan','Label':'Label','Scan Barcode':'Barcode scan karein','Profit — Profit Report':'Profit — Profit Report','End-of-Day Cash — Day Close':'End-of-Day Cash — Din band karna','This Week':'Is hafta','This Month':'Is mahina','All Time':'Tamam arsa','Top Profitable Products':'Sab se munafa bakhsh Products','Counted Cash (Rs)':'Gini hui raqam (Rs)','Difference':'Farq','Close Day':'Din band karein','Past Day Closes':'Pichle dino ki bandishain','Save Business Settings':'Karobari Settings mehfooz karein','Backup & Restore':'Backup aur Restore','Download Backup':'Backup download karein','Restore Backup':'Backup bahal karein','Data Management':'Data Management','Danger Zone':'Khatarnak Zone','Delete All Local Data':'Tamam maqami data delete karein','Attendance':'Haazri','Employees':'Mulazimeen','Monthly Payroll':'Mahana Payroll','Year History':'Salana Record','Daily Attendance':'Rozana Haazri','Arrival Time':'Ane ka waqt','Leaving Time':'Jane ka waqt','Status':'Haalat','Late':'Der','Deduction':'Katoti','Action':'Action','Employees & Salary Rules':'Mulazimeen aur tankhwah ke usool','Monthly Payroll Calculator':'Mahana tankhwah Calculator','30 days per month':'Mahine ke 30 din','Salary':'Tankhwah','Days Present':'Haazir din','Absent':'Ghair haazir','Late Min':'Der ke minute','Late Deduction':'Der ki katoti','Absent Deduction':'Ghair haazri ki katoti','Net Pay':'Khalis tankhwah','Year Attendance & Payment History':'Salana haazri aur adaigi ka record','Cloud Database & Multi-Branch':'Cloud Database aur Multi-Branch','Branches':'Branches','Add Branch':'Branch shamil karein','Sign in & Sync':'Sign in aur Sync','Staff Logins':'Staff Logins','Save Cloud Config':'Cloud Config mehfooz karein','Sync Now':'Abhi sync karein','Pull Cloud Data':'Cloud data lein','Push Local Data':'Maqami data cloud par bhejein'};
             const DD_ORIG_TEXT=new WeakMap();
             function applyLanguage(lang){
                 document.documentElement.lang=lang==='ur'?'ur':'en';
@@ -6373,7 +6373,7 @@
                         }
                     });
                 });
-                document.getElementById('langToggle').textContent=lang==='ur'?'English':'Roman Urdu';
+                document.getElementById('langToggle').textContent=lang==='ur'?'English (USA)':'Roman Urdu';
                 localStorage.setItem('dd_lang',lang);
             }
             function toggleLanguage(){applyLanguage(localStorage.getItem('dd_lang')==='ur'?'en':'ur');}
@@ -6492,7 +6492,7 @@
             async function cloudPush(){ return ddCloudPush(); }
             async function cloudPull(){ return ddCloudPull(); }
 
-            /* Wrap saves so normal POS/Khata/Inventory actions also queue a cloud write when connected. */
+            /* Wrap saves so normal POS/Credit Ledger/Inventory actions also queue a cloud write when connected. */
             const _localSaveDB=saveDB;
             /* DD-FIX (Stage B-1): legacy cloudSync save-wrapper neutralised — it pushed to businesses/{tenant}.
                The single active cloud save path is the DD_FB wrapper at the end of this script (ddCloudPush). */
@@ -6981,7 +6981,7 @@
                 const ref=ddShopDataRef();if(!ref)return;
                 try{
                     await window.DD_FB.setDoc(ref,{ownerUid:window.DD_FB.auth.currentUser.uid,updatedAt:Date.now(),payload:JSON.stringify(db)},{merge:false});
-                    ddF11SyncSnapshots(); /* DD-F11: after every successful cloud save, refresh any live "Mera Khata" snapshots whose balance/entries changed (best-effort, owner-only — never blocks the save) */
+                    ddF11SyncSnapshots(); /* DD-F11: after every successful cloud save, refresh any live "Mera Credit Ledger" snapshots whose balance/entries changed (best-effort, owner-only — never blocks the save) */
                     document.getElementById('cloudStatus')&&(document.getElementById('cloudStatus').textContent='Cloud \u2022 Saved');
                 }catch(e){console.warn(e);document.getElementById('cloudStatus')&&(document.getElementById('cloudStatus').textContent='Cloud \u2022 Offline \u2014 will sync')}
             }
@@ -7035,7 +7035,7 @@
             function ddF11BuildSnapshot(c, khataRows, balance, shopName, shopId, ownerUid, nowMs) {
                 const entries = (khataRows || []).filter(k => k.customerId === c.id).slice(0, 30).map(k => ({
                     date: String(k.date || ''),
-                    note: String(k.note || (k.type === 'credit' ? 'Udhaar' : 'Payment')),
+                    note: String(k.note || (k.type === 'credit' ? 'Store Credit' : 'Payment')),
                     type: k.type === 'credit' ? 'credit' : 'payment',
                     amount: num(k.amount)
                 }));
@@ -7148,9 +7148,9 @@
                 if (!signedIn)
                     return '<div class="hint" style="margin:0 0 12px">🔗 Sign in with your shop owner account to share a live, read-only khata link with this customer.</div>';
                 if (!c.khataToken)
-                    return `<div style="margin:0 0 12px"><button class="btn sm" onclick="ddShareKhataLink('${c.id}')">🔗 Share Khata Link</button> <span class="hint">The customer gets a read-only link to their own khata — no app, no login needed.</span></div>`;
+                    return `<div style="margin:0 0 12px"><button class="btn sm" onclick="ddShareKhataLink('${c.id}')">🔗 Share Credit Ledger Link</button> <span class="hint">The customer gets a read-only link to their own khata — no app, no login needed.</span></div>`;
                 const url = ddF11KhataLinkUrl(c.khataToken);
-                return `<div style="margin:0 0 12px;border:1px solid var(--line);border-radius:10px;padding:10px"><div class="tiny muted" style="margin-bottom:6px">🔗 Mera Khata link is LIVE — this customer can view (never edit) their khata here:</div><div class="flex center gap8" style="flex-wrap:wrap"><input class="input" readonly value="${esc(url)}" style="flex:1;min-width:220px" onclick="this.select()"><button class="btn sm" onclick="ddCopyKhataLink('${c.id}')">Copy Link</button><button class="btn sm green" onclick="ddWhatsAppKhataLink('${c.id}')">💬 WhatsApp</button><button class="btn sm red" onclick="ddRevokeKhataLink('${c.id}')">Revoke Link</button></div></div>`
+                return `<div style="margin:0 0 12px;border:1px solid var(--line);border-radius:10px;padding:10px"><div class="tiny muted" style="margin-bottom:6px">🔗 Mera Credit Ledger link is LIVE — this customer can view (never edit) their khata here:</div><div class="flex center gap8" style="flex-wrap:wrap"><input class="input" readonly value="${esc(url)}" style="flex:1;min-width:220px" onclick="this.select()"><button class="btn sm" onclick="ddCopyKhataLink('${c.id}')">Copy Link</button><button class="btn sm green" onclick="ddWhatsAppKhataLink('${c.id}')">💬 WhatsApp</button><button class="btn sm red" onclick="ddRevokeKhataLink('${c.id}')">Revoke Link</button></div></div>`
             }
             async function ddShareKhataLink(cid) {
                 const c = db.customers.find(x => x.id === cid);
@@ -7170,7 +7170,7 @@
                     }
                     await ddF11WriteSnapshot(c);
                     openCustomer(cid);
-                    showToast('Khata link is live — copy it or send it on WhatsApp.')
+                    showToast('Credit Ledger link is live — copy it or send it on WhatsApp.')
                 } catch (e) {
                     console.warn('DD-F11: share khata link failed', e);
                     alert('Could not create the khata link: ' + (e && e.message ? e.message : 'unknown error'))
@@ -7194,7 +7194,7 @@
                 if (window.__ddF11SnapHash)
                     delete window.__ddF11SnapHash[cid];
                 openCustomer(cid);
-                showToast('Khata link revoked.')
+                showToast('Credit Ledger link revoked.')
             }
             async function ddCopyKhataLink(cid) {
                 const c = db.customers.find(x => x.id === cid);
@@ -7203,7 +7203,7 @@
                 const url = ddF11KhataLinkUrl(c.khataToken);
                 try {
                     await navigator.clipboard.writeText(url);
-                    showToast('Khata link copied.')
+                    showToast('Credit Ledger link copied.')
                 } catch (e) {
                     prompt('Copy your customer\u2019s khata link:', url)
                 }
